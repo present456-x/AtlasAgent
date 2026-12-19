@@ -1,0 +1,39 @@
+name: Build Atlas Assistant (Windows x64)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract uploaded source ZIP
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:GITHUB_WORKSPACE 'AtlasAssistant-Windows-Source.zip'
+          if (-not (Test-Path $archive)) {
+            throw "Source archive not found: $archive. Upload AtlasAssistant-Windows-Source.zip to the repository root."
+          }
+
+          $destination = Join-Path $env:RUNNER_TEMP 'atlas-source'
+          if (Test-Path $destination) {
+            Remove-Item -Recurse -Force $destination
+          }
+          New-Item -ItemType Directory -Force $destination | Out-Null
+          Expand-Archive -LiteralPath $archive -DestinationPath $destination -Force
+
+          $appDir = Join-Path $destination 'AtlasAssistant'
+          if (-not (Test-Path (Join-Path $appDir 'requirements.txt'))) {
+            throw 'The ZIP does not contain AtlasAssistant/requirements.txt. Check that the correct source ZIP was uploaded.'
+          }
+
+      - name: Set up Python 3.10 x64
+        uses: actions/setup-python@v5
+        with:
