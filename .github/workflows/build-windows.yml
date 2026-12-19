@@ -18,22 +18,22 @@ jobs:
       - name: Restore bundled source code
         shell: pwsh
         run: |
-          # The source archive is embedded in this workflow, so no ZIP upload is needed.
-          $sourceArchiveBase64 = @(
-            'UEsDBBQAAAAIANlEk132B1rstAQAABgQAAAyAAAAQXRsYXNBc3Npc3RhbnQvLmdpdGh1Yi93b3JrZmxvd3MvYnVpbGQtd2luZG93'
-            'cy55bWzFV01v2zgQvftXDAJjHQOlnHTToBAQoKnjbr3bJkbsIMVeAlUaR9zKpEpS/tg0/32HkmxTip21m0MvRSOTb97MvHkaiWCC'
-            'PrzPeBLBuUkCDedac20CYeDwlotIzjTMT0/ajcaBFAd+A2Am1bdxImd3EddpYMLYbzRSVBNOF6XQ9kgohUFhtA8Kg6jR+Ed+zZ9/'
-            'tXHsfwCEE3gZhwsKnCSo8hMqE5pJ4cOs+JklgUFt8t8Mn6DMDJtwkdFDH45fH+U/aIOpLiIAsDJKN8bwGx0nNqnU3Ei1KE8AZNpe'
-            'D0JjuXfC8uS76UmjBtKbG0XHIBARTFHx8QK0zFSIEKgw5lNcQeoYk8SHdKbj1TNKxocfqz8BmuUtOIM/JRdsEJgYmiim/h/90ceb'
-            '93e3V9d/DQfn3R608sas+sLKcrFhHt77l6ctB5iP4ZAJSe0bUbUKXPaJG1RBUgQpI7fb8AAmVnK2QwSYkTQs6lhmVAAu6CY69QQl'
-            'pfFa8Nhwc4yIAReBre3TPK9vLi9713ej3ucBtAJLgBUFrWezLQ8H3aZyjRM5RdY3ONl+ENg1hpnSCOyDtM17dIJd4qy8bv8dLVKE'
-            'C64wzBNkG7AKiB9wRVK8zJLEwerNU1IKOy+7vLEDwC7WaNvgKwUN0pQYVWvpXqk1ci9dHDqYZZyWwu8ZVWBih9kzc9Nqu6r5bEde'
-            '3MOYJ2glUc7D3/2BHfzazUqlf4pMNTdPpxjuzmfT5ZdTWjlWp4ZPTHbn9ixKheStIkLso9QGWsOK+wAW/oTR2qE4Rl6r7mNDNJCl'
-            'MFiYmATzu3d8ZP19ix9qNFnK0vzsu+mb1akZN7Hv8CpOMIpq3wE+tCyuq76cpaFRyhRxsAFrtPpFDaA7uIEIUxQRipCjftZV7auI'
-            'isqi5ZT60Hx4sGYrUHk0wyk8PnZcb6lVeLs/FxkBm0BK7ld2CBjL0nsVRJg/ncWICeQ1MlImuqam5qfz4aj3pT/qXl30gAmEI0cQ'
-            'HwJSQgRGggP5qsB8lfdwDexVVbCZG+Ufxmdnr7033nHxR5BFXC6fMEamjnOWqQRiY+gt2emQyYtEBpFHiPaCJ9V9ZxYnnTDNfjIZ'
-            '7vSxlIMGOSa9jWyEPLE1uZ0SY+qJm7yQHI1vwsPCMivQu9BJF6t5PTs79Y6PveMX0hks+ktE9xXKKkuSy9mOn3vr1w+JQ4aUJiRt'
-            'gGOu6E3KwgQDscl+9yqai59vkTDOy+jtaeItWlpNLb+66+IcW+0tsSMe5WtQSIutQdgNbVNTl37XF0JaT87S/fbHMKYarxTECSW3'
-            'Cyr4AnXeApYqea9Q72dLXYtrN+1FWWFXqGuy23XKf7Uom3neweQDsddf3p7SttR8sAvnwHl+OH972naV0wzlJOW2xZXlqo7VWpcA'
-            'Tjv9Ybeby2Wv/XsZydHYgQO7IrJat/31nYOK3H9zaD+/i+ylAYfMWgNloHzv5xW72mf8FJId6HozWaGp+uCtx2759VGMHZmh/ZZ7'
-            'HmmTQm9S+7Z7+r1J64nhY1p6tqxBWX6PLU/Zr8OVkGubUBFoy/cU7T2sOuvkoVSXfcXf+b/kKz2xXmDXTs1KNaFSUjlHFNqvdcqU'
+          # Restore the source archive embedded below; no separate ZIP upload is needed.
+          $sourceArchiveBase64 = @'
+          UEsDBBQAAAAIANlEk132B1rstAQAABgQAAAyAAAAQXRsYXNBc3Npc3RhbnQvLmdpdGh1Yi93b3JrZmxvd3MvYnVpbGQtd2luZG93
+          cy55bWzFV01v2zgQvftXDAJjHQOlnHTToBAQoKnjbr3bJkbsIMVeAlUaR9zKpEpS/tg0/32HkmxTip21m0MvRSOTb97MvHkaiWCC
+          PrzPeBLBuUkCDedac20CYeDwlotIzjTMT0/ajcaBFAd+A2Am1bdxImd3EddpYMLYbzRSVBNOF6XQ9kgohUFhtA8Kg6jR+Ed+zZ9/
+          tXHsfwCEE3gZhwsKnCSo8hMqE5pJ4cOs+JklgUFt8t8Mn6DMDJtwkdFDH45fH+U/aIOpLiIAsDJKN8bwGx0nNqnU3Ei1KE8AZNpe
+          D0JjuXfC8uS76UmjBtKbG0XHIBARTFHx8QK0zFSIEKgw5lNcQeoYk8SHdKbj1TNKxocfqz8BmuUtOIM/JRdsEJgYmiim/h/90ceb
+          93e3V9d/DQfn3R608sas+sLKcrFhHt77l6ctB5iP4ZAJSe0bUbUKXPaJG1RBUgQpI7fb8AAmVnK2QwSYkTQs6lhmVAAu6CY69QQl
+          pfFa8Nhwc4yIAReBre3TPK9vLi9713ej3ucBtAJLgBUFrWezLQ8H3aZyjRM5RdY3ONl+ENg1hpnSCOyDtM17dIJd4qy8bv8dLVKE
+          C64wzBNkG7AKiB9wRVK8zJLEwerNU1IKOy+7vLEDwC7WaNvgKwUN0pQYVWvpXqk1ci9dHDqYZZyWwu8ZVWBih9kzc9Nqu6r5bEde
+          3MOYJ2glUc7D3/2BHfzazUqlf4pMNTdPpxjuzmfT5ZdTWjlWp4ZPTHbn9ixKheStIkLso9QGWsOK+wAW/oTR2qE4Rl6r7mNDNJCl
+          MFiYmATzu3d8ZP19ix9qNFnK0vzsu+mb1akZN7Hv8CpOMIpq3wE+tCyuq76cpaFRyhRxsAFrtPpFDaA7uIEIUxQRipCjftZV7auI
+          isqi5ZT60Hx4sGYrUHk0wyk8PnZcb6lVeLs/FxkBm0BK7ld2CBjL0nsVRJg/ncWICeQ1MlImuqam5qfz4aj3pT/qXl30gAmEI0cQ
+          HwJSQgRGggP5qsB8lfdwDexVVbCZG+Ufxmdnr7033nHxR5BFXC6fMEamjnOWqQRiY+gt2emQyYtEBpFHiPaCJ9V9ZxYnnTDNfjIZ
+          7vSxlIMGOSa9jWyEPLE1uZ0SY+qJm7yQHI1vwsPCMivQu9BJF6t5PTs79Y6PveMX0hks+ktE9xXKKkuSy9mOn3vr1w+JQ4aUJiRt
+          gGOu6E3KwgQDscl+9yqai59vkTDOy+jtaeItWlpNLb+66+IcW+0tsSMe5WtQSIutQdgNbVNTl37XF0JaT87S/fbHMKYarxTECSW3
+          Cyr4AnXeApYqea9Q72dLXYtrN+1FWWFXqGuy23XKf7Uom3neweQDsddf3p7SttR8sAvnwHl+OH972naV0wzlJOW2xZXlqo7VWpcA
+          Tjv9Ybeby2Wv/XsZydHYgQO7IrJat/31nYOK3H9zaD+/i+ylAYfMWgNloHzv5xW72mf8FJId6HozWaGp+uCtx2759VGMHZmh/ZZ7
+          HmmTQm9S+7Z7+r1J64nhY1p6tqxBWX6PLU/Zr8OVkGubUBFoy/cU7T2sOuvkoVSXfcXf+b/kKz2xXmDXTs1KNaFSUjlHFNqvdcqU
