@@ -1,0 +1,4 @@
+GitHub Actions workflow location (must be exact):
+.github/workflows/build-windows.yml
+
+Do not move this file to the repository root. GitHub only detects workflows in .github/workflows/.

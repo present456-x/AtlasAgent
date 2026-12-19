@@ -1,0 +1,13 @@
+# Pin to Python 3.10 on Windows x64 for the reproducible desktop build.
+numpy==1.26.4
+scipy==1.13.1
+# torch and torchaudio CPU wheels are installed from the official PyTorch index by build_windows.ps1 / GitHub Actions.
+sounddevice==0.5.1
+soundfile==0.13.1
+faster-whisper==1.1.1
+speechbrain==1.0.2
+psutil==6.1.1
+requests==2.32.3
+pycaw==20240210
+comtypes==1.4.8
+piper-tts==1.2.0
