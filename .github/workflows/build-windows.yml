@@ -19,21 +19,21 @@ jobs:
         shell: pwsh
         run: |
           $archive = Join-Path $env:GITHUB_WORKSPACE 'AtlasAssistant-Windows-Source.zip'
-          if (-not (Test-Path -LiteralPath $archive)) {
-            throw 'AtlasAssistant-Windows-Source.zip was not found in the repository root.'
-          }
+          if (-not (Test-Path -LiteralPath $archive)) { throw 'AtlasAssistant-Windows-Source.zip was not found in the repository root.' }
 
           $destination = Join-Path $env:RUNNER_TEMP 'atlas-source'
-          if (Test-Path -LiteralPath $destination) {
-            Remove-Item -LiteralPath $destination -Recurse -Force
-          }
+          if (Test-Path -LiteralPath $destination) { Remove-Item -LiteralPath $destination -Recurse -Force }
           New-Item -ItemType Directory -Path $destination -Force | Out-Null
           Expand-Archive -LiteralPath $archive -DestinationPath $destination -Force
 
           $appDir = Join-Path $destination 'AtlasAssistant'
-          $requiredFiles = @(
-            'requirements.txt',
-            'AtlasAssistant.spec',
-            'installer/AtlasAssistant.iss'
-          )
-          foreach ($file in $requiredFiles) {
+          if (-not (Test-Path -LiteralPath (Join-Path $appDir 'requirements.txt'))) { throw 'Missing file in source ZIP: requirements.txt' }
+          if (-not (Test-Path -LiteralPath (Join-Path $appDir 'AtlasAssistant.spec'))) { throw 'Missing file in source ZIP: AtlasAssistant.spec' }
+          if (-not (Test-Path -LiteralPath (Join-Path $appDir 'installer/AtlasAssistant.iss'))) { throw 'Missing file in source ZIP: installer/AtlasAssistant.iss' }
+          Write-Host 'Source archive extracted and verified.'
+
+      - name: Set up Python 3.10 x64
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          architecture: x64
